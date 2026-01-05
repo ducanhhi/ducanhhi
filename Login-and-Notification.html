@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập</title>
+    <link rel="stylesheet" href="tinode.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: var(--clr-body-background);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 28rem;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            background-color: var(--clr-bright);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.875rem;
+            line-height: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--clr-text-primary);
+        }
+
+        .text-muted {
+            color: var(--clr-text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .space-y-5 > * + * {
+            margin-top: 1.25rem;
+        }
+
+        .space-y-2 > * + * {
+            margin-top: 0.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--clr-text-primary);
+        }
+
+        input {
+            width: 100%;
+            height: 3rem;
+            padding: 0 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--clr-border-light);
+            background-color: var(--clr-background-off-white);
+            font-size: 1rem;
+        }
+
+        input:focus {
+            border-color: var(--clr-primary-accent);
+            box-shadow: 0 0 0 2px var(--clr-primary-accent-transparent-medium);
+        }
+
+        button.full-width {
+            width: 100%;
+            height: 3rem;
+            margin: 0;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            gap: 1rem;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background-color: var(--clr-border-light);
+        }
+
+        .divider-text {
+            font-size: 0.75rem;
+            color: var(--clr-text-secondary);
+        }
+
+        /* Dynamic Island Notification */
+        .notification-container {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            transition: all 0.5s ease-out;
+            top: -5rem; /* Hidden initially */
+        }
+
+        .notification-container.visible {
+            top: 1.5rem;
+        }
+
+        .notification-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transition: all 0.300s;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .notification-container.expanded .notification-pill {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .notification-pill.success {
+            background-color: var(--clr-verified-accent); /* Using verified accent for success-like color */
+            color: white;
+        }
+
+        .notification-pill.error {
+            background-color: var(--clr-danger-text);
+            color: white;
+        }
+
+        .notification-pill .material-icons {
+            font-size: 1.25rem;
+        }
+
+        .notification-message {
+            font-size: 0.875rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        a.link {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--clr-primary-action);
+        }
+
+        a.link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Notification -->
+    <div id="notification" class="notification-container">
+        <div id="notification-pill" class="notification-pill success">
+            <i id="notification-icon" class="material-icons">check_circle</i>
+            <p id="notification-message" class="notification-message">Thông báo</p>
+        </div>
+    </div>
+
+    <!-- Login Card -->
+    <div class="login-card">
+        <div class="text-center" style="margin-bottom: 2rem;">
+            <h1>Đăng nhập</h1>
+            <p class="text-muted">Chào mừng bạn trở lại</p>
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email hoặc số điện thoại</label>
+                <input type="text" id="email" placeholder="Nhập email hoặc số điện thoại">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <input type="password" id="password" placeholder="Nhập mật khẩu">
+            </div>
+
+            <button type="submit" class="primary full-width">Đăng nhập</button>
+        </form>
+
+        <div class="text-center" style="margin-top: 1rem;">
+            <a href="#" class="link">Quên mật khẩu?</a>
+        </div>
+
+        <div class="divider">
+            <div class="divider-line"></div>
+            <span class="divider-text">HOẶC</span>
+            <div class="divider-line"></div>
+        </div>
+
+        <button class="outline full-width">Tạo tài khoản mới</button>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const notification = document.getElementById('notification');
+        const notificationPill = document.getElementById('notification-pill');
+        const notificationMessage = document.getElementById('notification-message');
+        const notificationIcon = document.getElementById('notification-icon');
+
+        function showNotification(message, type = 'success', duration = 3000) {
+            // Reset classes
+            notificationPill.className = 'notification-pill ' + type;
+            notificationMessage.textContent = message;
+
+            // Set icon
+            if (type === 'success') {
+                notificationIcon.textContent = 'check_circle';
+                // Use a green color or variable if needed, but the class handles bg
+            } else if (type === 'error') {
+                notificationIcon.textContent = 'error';
+            }
+
+            // Show animation sequence
+            notification.style.display = 'block';
+
+            // Slight delay to allow display:block to apply before transition
+            setTimeout(() => {
+                notification.classList.add('visible');
+
+                // Expand animation
+                setTimeout(() => {
+                    notification.classList.add('expanded');
+                }, 100);
+            }, 10);
+
+            // Hide after duration
+            setTimeout(() => {
+                notification.classList.remove('expanded');
+
+                setTimeout(() => {
+                    notification.classList.remove('visible');
+
+                    setTimeout(() => {
+                        // notification.style.display = 'none'; // Optional, keep layout
+                    }, 300);
+                }, 200);
+            }, duration);
+        }
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (!email || !password) {
+                showNotification("Vui lòng điền đầy đủ thông tin!", "error");
+                return;
+            }
+
+            // Simulate login
+            showNotification("Đăng nhập thành công!", "success");
+
+            // Reset form
+            setTimeout(() => {
+                document.getElementById('email').value = '';
+                document.getElementById('password').value = '';
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
